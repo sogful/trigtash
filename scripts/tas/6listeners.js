@@ -133,8 +133,8 @@
       e.stopImmediatePropagation();
       return;
     }
-    // practice mode blocks the quick restart
     if (e.code === "KeyT" && t.practice) {
+      if (t.readsetting(inlevel(), "quickrestart")) t.requestpractice = "off";
       e.preventDefault();
       e.stopImmediatePropagation();
     }

@@ -350,7 +350,7 @@
     } catch (e) {}
     if (t.recording && !t.countdown && !t.requestrestart && !t.requestpractice && !t.ubacktrack) {
       const fresh = stopnow < t.prevstop - 1;
-      if (t.mode === "record" && fresh && !t.macro.inputonly) startsession(scene);
+      if (t.mode === "record" && fresh) startsession(scene);
       else if (t.mode === "idle" && !t.playend && !winshown(scene) && (t.macro === null || fresh)) startsession(scene);
     }
     t.prevstop = stopnow;

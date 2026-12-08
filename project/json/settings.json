@@ -18,7 +18,7 @@
     {"tab": 1, "id": "fps", "name": "FPS Counter", "desc": "Adds an FPS counter in the bottom right."},
     {"tab": 1, "id": "hidemmvignette", "name": "Hide Master Mode Vignette", "desc": "Hides the red vignette when playing in master mode."},
 
-    {"tab": 2, "id": "quickrestart", "name": "Quick Restart", "desc": "Pressing 'T' will restart the level."},
+    {"tab": 2, "id": "quickrestart", "name": "Quick Restart", "desc": "Pressing 'T' restarts the level. In practice mode, it exits practice and clears checkpoints."},
 
     {"tab": 3, "id": "fullscreen", "name": "Fullscreen Mode", "desc": "Changes the screen mode, windowed or fullscreen. Also chooses the default mode on launch."},
     {"tab": 3, "id": "compressedmusic", "name": "Compressed Music", "desc": "Uses the original lower quality music files to save memory and decrease delays."},

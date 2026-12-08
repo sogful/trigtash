@@ -71,19 +71,11 @@
     t.hadcp = true;
   }
 
-  function matchespractice(scene, entry) {
-    if (!entry) return false;
-    const cp = readcp(scene);
-    return cpnames.every(name => cp[name] === entry.cp[name]);
-  }
-
   function erasecp(scene) {
     const entry = t.practstack.pop();
     if (!entry) return;
-    if (matchespractice(scene, entry)) {
-      applycp(scene, entry.prev);
-      t.hadcp = entry.hadcp;
-    }
+    applycp(scene, entry.prev);
+    t.hadcp = entry.hadcp;
     if (entry.marker) {try {entry.marker.deleteFromScene(scene)} catch (e) {}}
   }
 
@@ -143,7 +135,7 @@
   t.afterpracticerespawn = function(scene) {
     if (!t.practice || t.ubacktrack || winshown(scene) || ispaused(scene)) return;
     const entry = t.practstack[t.practstack.length - 1];
-    if (!matchespractice(scene, entry)) return;
+    if (!entry) return;
     restore(scene, entry.snap, "practice");
     const inputmanager = scene.getGame().getInputManager();
     svar(scene, "tasretryheld").setBoolean(inputmanager.isKeyPressed(82));
